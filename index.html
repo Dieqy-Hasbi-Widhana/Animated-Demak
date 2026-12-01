@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Demak: sungai di tanah yang turun &amp; Peta Penurunan Muka Tanah</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#120d0b;color:#f6efe9;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
@@ -35,7 +35,7 @@ html,body{margin:0;background:#120d0b;color:#f6efe9;font-family:system-ui,-apple
 
 /* --- Bagian Bawah: Peta Interaktif Penurunan Muka Tanah (Leaflet) --- */
 .leaflet-band{position:relative;width:100%;height:100vh;min-height:640px;overflow:hidden;background:#0d1b24;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e8eef2}
-.leaflet-map-host{position:absolute;inset:0;z-index:1;background:#0d1b24}
+#map{position:absolute;inset:0;background:#0d1b24}
 .side{position:absolute;z-index:1000;top:12px;left:12px;bottom:12px;width:330px;max-width:calc(100% - 24px);display:flex;flex-direction:column;background:rgba(13,27,36,.92);backdrop-filter:blur(8px);color:#e8eef2;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.5);overflow:hidden}
 .hd{padding:16px 16px 12px;background:linear-gradient(135deg,#0b5d8a,#12324a)}
 .hd h1{margin:0;font-size:17px;line-height:1.25}
@@ -87,7 +87,7 @@ html,body{margin:0;background:#120d0b;color:#f6efe9;font-family:system-ui,-apple
 
 <!-- Bagian Bawah: Peta Interaktif Penurunan Muka Tanah (Leaflet) -->
 <section class="leaflet-band" id="leaflet-section" aria-label="Peta interaktif penurunan muka tanah Kabupaten Demak">
-  <div id="map" class="leaflet-map-host"></div>
+  <div id="map"></div>
   <button class="tog" type="button" onclick="document.querySelector('.side').classList.toggle('h')">Panel</button>
   <div class="side">
     <div class="hd">
@@ -125,8 +125,8 @@ html,body{margin:0;background:#120d0b;color:#f6efe9;font-family:system-ui,-apple
   </div>
 </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 
 <!-- Script Bagian Atas: Scrollytelling Aliran Sungai (MapLibre GL) -->
 <script>
