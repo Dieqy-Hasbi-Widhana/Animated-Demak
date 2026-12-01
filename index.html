@@ -22,7 +22,7 @@ body{font-family:Georgia,"Times New Roman",serif;line-height:1.5}
 main{position:relative;z-index:2;pointer-events:none}
 .sec{min-height:100vh;display:flex;align-items:center;padding:12vh 6vw}
 .sec:first-child{min-height:110vh}
-.card{pointer-events:auto;max-width:500px;padding:26px 28px;border-radius:16px;background:#150e0cd4;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid #ffffff1a;opacity:.15;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.card{pointer-events:auto;max-width:500px;padding:26px 28px;border-radius:16px;background:#150e0ce6;border:1px solid #ffffff1a;opacity:.15;transform:translateY(24px);transition:opacity .65s,transform .65s}
 .sec.on .card{opacity:1;transform:none}
 .kick{font:600 12px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
 .card p{margin:0;font-size:clamp(19px,2.5vw,24px);line-height:1.45}
@@ -38,7 +38,7 @@ main{position:relative;z-index:2;pointer-events:none}
 <div id="map"></div>
 <div class="top">Kabupaten Demak · zona penurunan muka tanah</div>
 <div class="dots" id="dots"></div>
-<div id="note">Aliran dianimasikan hanya di kecamatan terdampak. Batas wilayah dan sungai: OpenStreetMap contributors (Overpass) · Satelit: Esri World Imagery · Peta: Leaflet</div>
+<div id="note">Aliran dianimasikan hanya di kecamatan terdampak. Batas &amp; sungai: OSM (Overpass) · Peta satelit: Google Maps</div>
 <div id="msg"><div id="msgtxt" style="max-width:480px"></div></div>
 <main id="main"></main>
 
@@ -69,12 +69,12 @@ const Z_CENTERS={
 };
 const norm=n=>/karang/i.test(n)?"Karangtengah":/sayung/i.test(n)?"Sayung":/bonang/i.test(n)?"Bonang":/wedung/i.test(n)?"Wedung":null;
 const OVP=["https://overpass.kumi.systems/api/interpreter","https://overpass-api.de/api/interpreter"];
-const Q='[out:json][timeout:35];rel["boundary"="administrative"]["admin_level"="5"]["name"~"^(Kabupaten )?Demak$"]->.r;.r map_to_area->.a;(rel(area.a)["boundary"="administrative"]["admin_level"="6"]["name"~"^(Sayung|Karang ?tengah|Bonang|Wedung)$",i];way(area.a)["waterway"="river"];way(area.a)["waterway"="canal"]["name"];);out geom;rel.r;out geom;';
+const Q='[out:json][timeout:30];rel["boundary"="administrative"]["admin_level"="5"]["name"~"^(Kabupaten )?Demak$"]->.r;.r map_to_area->.a;(rel(area.a)["boundary"="administrative"]["admin_level"="6"]["name"~"^(Sayung|Karang ?tengah|Bonang|Wedung)$",i];way(area.a)["waterway"="river"];way(area.a)["waterway"="canal"]["name"];);out geom;rel.r;out geom;';
 
 async function overpass(){
  for(const u of OVP){
   const ctrl=new AbortController();
-  const tid=setTimeout(()=>ctrl.abort(),9000);
+  const tid=setTimeout(()=>ctrl.abort(),8000);
   try{
    const r=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(Q),signal:ctrl.signal});
    clearTimeout(tid);
@@ -126,8 +126,10 @@ const map=L.map("map",{
  attributionControl:true
 });
 
-L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{
- attribution:"Tiles &copy; Esri",
+// Peta dasar satelit Google Maps
+L.tileLayer("https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",{
+ subdomains:["mt0","mt1","mt2","mt3"],
+ attribution:"&copy; Google Maps",
  maxZoom:18
 }).addTo(map);
 
@@ -268,7 +270,7 @@ function go(i,first){
  if(!ready)return;
  const s=S[i],zs=s.z;
  updateLabels(zs);
- map.setView(s.center,s.zoom,{animate:!first,duration:1.1});
+ map.setView(s.center,s.zoom,{animate:!first,duration:1});
 }
 
 function pick(){
@@ -306,7 +308,7 @@ const SEQ=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,
    if(demakRings.length){
     ctx.save();
     traceRings(ctx,demakRings,toPt,w,h);
-    ctx.fillStyle="rgba(12,9,8,0.84)";
+    ctx.fillStyle="rgba(12,9,8,0.86)";
     ctx.fill("evenodd");
     ctx.restore();
    }
